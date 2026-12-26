@@ -61,7 +61,8 @@ module decimal_core_tb;
                 digit = remaining % 10;
                 remaining = remaining / 10;
                 dut.memory[address + offset] = digit[3:0];
-                if (offset == 11) begin
+                // The first cell carries the word mark and sign.
+                if (offset == 0) begin
                     dut.memory[address + offset][7] = 1'b1;
                     dut.memory[address + offset][4] = value < 0;
                 end
