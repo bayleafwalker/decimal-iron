@@ -37,10 +37,14 @@ See [hardware panel scaffold](hardware-panel.md). No physical panel has been bui
 - [x] Add halt/run/single-step, examine/deposit and record-channel signals.
 - [x] Share decimal transfer vectors with an optional Icarus Verilog testbench runner.
 - [x] Keep a Python CPU oracle and route ledger transfers through it.
-- [ ] Run the RTL testbench in an HDL simulator, synthesize and close timing.
+- [x] Run the four shared decimal transfer vectors in RTL simulation.
+- [ ] Synthesize the core and close timing on a selected FPGA.
 - [ ] Validate FPGA conformance and establish hardware authority with a documented fallback.
 
-The RTL and testbench are source-only scaffolding in this environment. They have not been synthesized or simulator-validated.
+With Icarus Verilog 13.0 on the path, `python3 scripts/run_rtl_conformance.py`
+passed all four shared vectors. Each transfer produced the expected balances
+in seven instructions and 24 ALU digit cycles. The Python reference uses the
+same inputs in `python3 -m unittest tests.test_transfer_vectors`.
 
 ## M3 — Cloud-native archaeology (preliminary implementation)
 
